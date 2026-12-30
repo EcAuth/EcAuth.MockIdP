@@ -11,7 +11,7 @@
 
 # トークン署名鍵（HS256）。
 # 生成例: openssl rand -base64 48
-TOKEN_SIGNING_KEY=op://EcAuth/mockidp-workers/token_signing_key
+TOKEN_SIGNING_KEY=op://EcAuth-production/mockidp-workers/token_signing_key
 
 # --- dev テナント ---
 MOCKIDP_DEV_CLIENT_ID=op://EcAuth/mockidp-dev/default_client_id
@@ -40,11 +40,11 @@ MOCKIDP_STAGING_USER_PASSWORD=op://EcAuth/mockidp-staging/default_user_password
 MOCKIDP_STAGING_USER_SUBJECT=op://EcAuth/mockidp-staging/user_subject
 
 # --- production テナント ---
-MOCKIDP_PRODUCTION_CLIENT_ID=op://EcAuth/mockidp-production/default_client_id
-MOCKIDP_PRODUCTION_CLIENT_SECRET=op://EcAuth/mockidp-production/default_client_secret
+MOCKIDP_PRODUCTION_CLIENT_ID=op://EcAuth-production/mockidp-production/default_client_id
+MOCKIDP_PRODUCTION_CLIENT_SECRET=op://EcAuth-production/mockidp-production/default_client_secret
 MOCKIDP_PRODUCTION_CLIENT_NAME=ProductionClient
-MOCKIDP_PRODUCTION_REDIRECT_URI=op://EcAuth/mockidp-production/redirect_uri
-MOCKIDP_PRODUCTION_USER_EMAIL=op://EcAuth/mockidp-production/default_user_email
-MOCKIDP_PRODUCTION_USER_PASSWORD=op://EcAuth/mockidp-production/default_user_password
+MOCKIDP_PRODUCTION_REDIRECT_URI=op://EcAuth-production/mockidp-production/redirect_uri
+MOCKIDP_PRODUCTION_USER_EMAIL=op://EcAuth-production/mockidp-production/default_user_email
+MOCKIDP_PRODUCTION_USER_PASSWORD=op://EcAuth-production/mockidp-production/default_user_password
 # 旧 .NET 版（Azure SQL）の mock_idp_user.id を引き継ぐ（上記 staging と同じ理由）
-MOCKIDP_PRODUCTION_USER_SUBJECT=op://EcAuth/mockidp-production/user_subject
+MOCKIDP_PRODUCTION_USER_SUBJECT=op://EcAuth-production/mockidp-production/user_subject
