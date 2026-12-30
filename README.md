@@ -180,7 +180,7 @@ Cloudflare の API トークンを Worker Secret として公開してしまう�
 
 2. **トークン署名鍵**
 
-   1Password の `EcAuth` 保管庫のアイテム `mockidp-workers` / フィールド `token_signing_key`
+   1Password の `EcAuth-production` 保管庫のアイテム `mockidp-workers` / フィールド `token_signing_key`
    に保存されています。ローテーションする場合は値を差し替えてシークレットを再投入します
    （既存のトークンはすべて無効になります）。
 
