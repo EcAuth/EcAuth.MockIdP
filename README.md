@@ -171,8 +171,12 @@ Cloudflare の API トークンを Worker Secret として公開してしまう�
 
 1. **KV namespace**
 
+   デプロイ用のトークンは KV を操作できないので、`wrangler login` でログインしてから作ります。
+   `CLOUDFLARE_API_TOKEN` があるとログインより優先されるため、外して実行します（`.env` にも書かないでください）。
+
    ```bash
-   op run --env-file=.env.cloudflare.tpl -- pnpm exec wrangler kv namespace create USED_CODES
+   env -u CLOUDFLARE_API_TOKEN pnpm exec wrangler login
+   env -u CLOUDFLARE_API_TOKEN pnpm exec wrangler kv namespace create USED_CODES
    ```
 
    出力された id を `wrangler.jsonc` の `kv_namespaces[0].id` に反映してコミットします。
@@ -191,12 +195,12 @@ Cloudflare の API トークンを Worker Secret として公開してしまう�
    | `CLOUDFLARE_API_TOKEN` | `wrangler deploy` 用の API トークン |
    | `CLOUDFLARE_ACCOUNT_ID` | デプロイ先アカウント ID |
 
-   値は 1Password（skirnir.1password.com）の次のアイテムと同じです（他プロジェクトと共用のため
-   共通 vault に一元化している）。
+   値は 1Password（skirnir.1password.com）の次のアイテムと同じです。CI は 1Password を参照しないので、
+   トークンを差し替えるときは両方を更新します。
 
    | シークレット | 1Password のアイテム |
    |---|---|
-   | `CLOUDFLARE_API_TOKEN` | `skirnir-shared-secrets/cloudflare-api-token`（フィールド `CLOUDFLARE_API_TOKEN`） |
+   | `CLOUDFLARE_API_TOKEN` | `EcAuth-production/cloudflare-workers-token`（フィールド `credential`） |
    | `CLOUDFLARE_ACCOUNT_ID` | `skirnir-common/cloudflare-account`（フィールド `CLOUDFLARE_ACCOUNT_ID`） |
 
 ### シークレットの投入
