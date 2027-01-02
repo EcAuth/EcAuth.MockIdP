@@ -172,9 +172,11 @@ Cloudflare の API トークンを Worker Secret として公開してしまう�
 1. **KV namespace**
 
    デプロイ用のトークンは KV を操作できないので、`wrangler login` でログインしてから作ります。
+   `CLOUDFLARE_API_TOKEN` があるとログインより優先されるため、外して実行します（`.env` にも書かないでください）。
 
    ```bash
-   pnpm exec wrangler kv namespace create USED_CODES
+   env -u CLOUDFLARE_API_TOKEN pnpm exec wrangler login
+   env -u CLOUDFLARE_API_TOKEN pnpm exec wrangler kv namespace create USED_CODES
    ```
 
    出力された id を `wrangler.jsonc` の `kv_namespaces[0].id` に反映してコミットします。
